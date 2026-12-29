@@ -1,0 +1,335 @@
+#app.inEstate{background:#eaf0ed}
+.inEstate>:not(#estate,#overlay,#loading){display:none!important}
+#estate{position:absolute;inset:0;overflow:hidden;color:#193633;background:radial-gradient(ellipse at 49% 42%,#fff 0%,#eff3f0 48%,#dde7e5 100%)}
+#town,#grounds{position:absolute;inset:0;width:100%;height:100%;touch-action:none;filter:drop-shadow(0 14px 9px #354b4a30) drop-shadow(3px 22px 30px #213b3427)}
+#town{cursor:grab}
+#town:active{cursor:grabbing!important}
+.expanded #town{cursor:default;filter:drop-shadow(0 9px 7px #31483e30)}
+#estate.moving #town{filter:drop-shadow(0 7px 6px #31483e28)}
+#estate header{z-index:3}
+#estate .logo{text-shadow:none;letter-spacing:-1.3px}
+#estate .logo path{stroke:#143b37}
+#estate .logo circle{fill:#efaa22}
+#estate header button,#toEstate,#estateTools{background:#ffffffdb;border:1px solid #203f371a;box-shadow:0 3px 10px #3654490a;border-radius:28px;height:44px}
+#estate header button:hover,#toEstate:hover,#estateTools button:hover{background:#e2efe8}
+#estate header #library{padding:0 20px;color:white;background:#183834}
+#estate header #library:hover{background:#2c5448}
+#estate #library svg{width:17px}
+#estateCopy,#towerCopy{position:absolute;top:clamp(100px,14vh,162px);left:var(--gap);pointer-events:none;transition:opacity .25s ease,transform .45s ease}
+#estate h1{font-size:clamp(32px,3.6vw,68px);line-height:1.05;font-weight:700;margin:0;letter-spacing:-.057em}
+#estate p{font-size:clamp(14px,1.15vw,19px);margin:12px 0;line-height:1.55;font-weight:550;color:#526861;letter-spacing:-.015em}
+#towerCopy{opacity:0;transform:translateY(13px)}
+#towerCopy p{max-width:28vw}
+#towerCopy small{display:block;font-size:13px;font-weight:800;letter-spacing:.13em;color:#3f695f;margin-bottom:12px;text-transform:uppercase}
+#toEstate{pointer-events:auto;padding:0 16px;display:none;margin-top:20px}
+.expanded #towerCopy{opacity:1;transform:none;transition-delay:.3s}
+.expanded #towerCopy #toEstate{display:flex}
+.expanded #estateCopy,.expanded #hint,.expanded #estateTools,.expanded #lots{opacity:0;pointer-events:none;visibility:hidden}
+#lots,#deck{transition:opacity .24s}
+.lot{position:absolute;transform:translate(-50%,-100%);padding:0 15px;height:39px;border-radius:24px;box-shadow:0 3px 9px #233d3121,0 9px 25px #233d3117;background:#fff;color:#173833;letter-spacing:-.02em;font-size:14px;font-weight:800;gap:9px;transition:background .16s,color .16s}
+.lot b{background:#ffcf68;color:#332a13;padding:4px 9px;margin-right:-8px;border-radius:18px;font-size:12px}
+.lot:hover,.lot:active,.lot.hot,.lot:focus-visible{background:#153d36;color:#fff;z-index:1;transform:translate(-50%,-100%)}
+.lot i{position:absolute;left:50%;top:100%;width:2px;height:var(--stem);background:white;box-shadow:0 0 4px #0d241e49}
+.lot i:after{content:"";position:absolute;bottom:-5px;left:-5px;background:#ffbd36;width:8px;height:8px;border:2px solid white;border-radius:50%;box-shadow:0 1px 4px #132b2390}
+#hint{position:absolute;left:50%;transform:translateX(-50%);bottom:max(26px,env(safe-area-inset-bottom));display:flex;gap:12px;align-items:center;white-space:nowrap;font-size:14px;font-weight:650;pointer-events:none;color:#47605a}
+#hint i{width:4px;height:4px;background:#879d94;border-radius:10px}
+#hint svg{width:17px}
+#estateTools{position:absolute;bottom:max(22px,env(safe-area-inset-bottom));right:var(--gap);display:flex;align-items:center;padding:3px;height:auto}
+#estateTools button{width:40px;height:40px;border-radius:50%}
+#estateTools i{width:1px;height:20px;margin:0 3px;background:#ccd4cf}
+#deck{opacity:0;visibility:hidden;pointer-events:none}
+.expanded:not(.moving) #deck{opacity:1;visibility:visible;pointer-events:auto}
+#deck button{position:absolute;transform:translateY(-50%);font-size:15px;padding:11px 17px;border-radius:28px;background:#fff;box-shadow:0 4px 12px #1f36291a;gap:13px}
+#deck button i{position:absolute;right:100%;width:var(--rule);height:1px;background:#79938b}
+#deck button i:before{content:"";position:absolute;left:-3px;top:-3px;height:7px;width:7px;background:#2d564d;border-radius:50%;box-shadow:0 0 0 2px white}
+#deck button span{font-size:13px;color:#536662;font-weight:600;border-left:1px solid #c9d7ce;padding-left:13px}
+#deck button:is(:hover,.hot,:focus-visible){background:#183834;color:#fff}
+#deck button:is(:hover,.hot,:focus-visible) span{color:var(--gold)}
+#estate .logo{cursor:default}
+#travel{position:absolute;left:50%;transform:translateX(-50%);display:flex}
+#travel button,#estateBack{height:43px;padding:0 21px;border-radius:26px;gap:8px}
+#walk{background:var(--gold);color:#152720;font-weight:800;box-shadow:0 3px 13px #19282229}
+#walk:hover{background:#ffe49f}
+#slice:hover,#estateBack:hover{background:#263736}
+#estateBack{position:absolute;top:94px;left:var(--gap);height:40px;padding:0 15px}
+#slice{background:#fff;color:#18342f}
+#slice:hover{color:white}
+#propertyViews{display:flex;gap:9px;margin:16px 0}
+#propertyViews button{flex:1;padding:10px;border:1px solid #c2cbc7;border-radius:12px}
+#propertyViews button:hover{background:#e6eee9}
+@media(max-width:980px){
+ #estateCopy h1{max-width:32vw}
+ #estateCopy p{max-width:26vw}
+ #deck button{padding:9px 12px;gap:9px}
+}
+@media(max-width:760px) and (orientation:portrait){
+ #travel{top:52px}
+ #travel button{height:37px;padding:0 17px;font-size:13px}
+ #estateBack{top:max(15px,env(safe-area-inset-top));left:auto;right:107px;font-size:12px;height:38px;gap:5px;padding:0 12px}
+ #estateBack svg{width:15px}
+ .slice #storeys:has(button:nth-child(7)) button{padding:2px}
+ .slice #storeys:has(button:nth-child(7)) button span{display:none}
+ #estate header #library{padding:0 14px;font-size:13px}
+ #estate header button,#estate header .circle{height:39px}
+ #estate h1{font-size:clamp(28px,8.8vw,42px);max-width:none}
+ #estate p{font-size:14px;margin:8px 0;max-width:none}
+ #estateCopy,#towerCopy{top:clamp(78px,11vh,120px);left:0;right:0;text-align:center}
+ #towerCopy small{display:none}
+ #toEstate{position:absolute;top:calc(-1 * clamp(78px,11vh,120px) + 17px);margin:0;left:17px;font-size:13px;height:37px}
+ .expanded #estateLogo{visibility:hidden}
+ #estateTools{bottom:max(62px,env(safe-area-inset-bottom));right:50%;transform:translateX(50%)}
+ #hint{font-size:12px;gap:8px}
+ .lot{height:33px;padding:0 11px;font-size:12px;gap:6px}
+ .lot b{font-size:11px;padding:3px 7px;margin-right:-6px}
+ #deck button{display:grid;text-align:left;border-radius:14px;gap:1px;font-size:14px;min-width:87px;padding:7px 13px}
+ #deck button span{font-size:12px;padding:0;border:0}
+}
+@media(max-height:680px) and (orientation:portrait){
+ #estateTools{bottom:12px}#hint{display:none}#estateCopy p{display:none}
+}
+@media(max-width:380px){#estateBack{padding:0 10px;right:102px}#estateBack svg{display:none}.slice #storeys b{width:21px;height:21px}}
+@media(max-height:580px) and (orientation:landscape){
+ #estateCopy,#towerCopy{top:67px}#estate h1{font-size:24px;max-width:26vw}#estate p{font-size:12px;margin:5px 0;max-width:18vw}
+ #estate header button,#estate header .circle,#toEstate{height:35px;font-size:12px}#towerCopy small,#hint{display:none}
+ #estateTools{bottom:10px}#estateTools button{width:32px;height:32px}
+ .lot{font-size:11px;height:26px;padding:0 9px}.lot b{font-size:10px;margin-right:-4px}
+ #deck button{font-size:12px;padding:5px 9px}#deck button span{font-size:11px}
+ #estateBack{top:10px;left:127px;height:35px;font-size:11px;padding:0 10px}
+ #travel button{height:35px;font-size:12px;padding:0 14px}
+}
+@media(max-height:520px) and (max-width:720px) and (orientation:landscape){#estateBack{left:55px}#deck button span{display:none}}
+@media(prefers-reduced-motion:reduce){#estate *{transition:none!important}}
+.lot i{left:calc(50% + var(--anchor))}
+#estateCopy,#towerCopy{text-shadow:0 0 16px #ffffffbc}
+@media(max-width:415px){#estateFull{display:none}}
+@media(max-width:345px){#estate header #library{padding:0 10px}#estate header #library svg{display:none}#estate h1{font-size:26px}#toEstate{padding:0 10px}}
+@media(max-height:720px) and (orientation:portrait){#towerCopy p{display:none}#deck button{padding:6px 13px}}
+@media(max-height:420px) and (orientation:landscape){#deck button{padding:4px 10px}}
+@media(max-width:1080px) and (min-width:761px) and (orientation:landscape){#estateCopy h1{max-width:31vw}}
+.adjusted #estateCopy{opacity:0;transform:translateY(-10px)}
+#towerCopy h1{max-width:30vw;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;padding-bottom:.06em}
+#travel #slice:hover{background:#183834;color:white}
+@media(max-width:760px) and (orientation:portrait){#towerCopy h1{max-width:92vw;margin:auto}}
+/* Keep the isolated apartment on the same studio background as the deck. */
+#app.singleFloor{background:radial-gradient(ellipse at 49% 42%,#fff 0%,#eff3f0 48%,#dde7e5 100%)}
+.singleFloor #shade{background:none}
+.singleFloor #view{filter:drop-shadow(0 12px 8px #354b4a26) drop-shadow(0 20px 20px #213b3422)}
+.singleFloor .identity,.singleFloor .logo,.singleFloor #scaleBar{color:#193633;text-shadow:none}
+.singleFloor .logo path{stroke:#193633}
+.singleFloor .logo circle{fill:#efaa22}
+.singleFloor .meta .sep{background:#19363344}
+.singleFloor #kind:before{background:#e9aa2a}
+.singleFloor #choose i{background:white;border-color:#23443835}
+.singleFloor #guides{filter:drop-shadow(0 1px 1px white)}
+.singleFloor #guides path{stroke:#53716b}
+.singleFloor #guides text{fill:#1a4039}
+.singleFloor #barLine,.singleFloor #barLine:before{border-color:#193633}
+.singleFloor .glass,.singleFloor #sliceOpts{background:#193633ef}
+.singleFloor #estateBack,.singleFloor #help,.singleFloor #full{background:white;color:#193633;border-color:#19363322}
+.singleFloor #share{background:#183834;color:white}
+.singleFloor #estateBack:hover,.singleFloor #help:hover,.singleFloor #full:hover{background:#e2efe8}
+.singleFloor #share:hover{background:#2c5448}
+#app.inFlight #estate{position:fixed;z-index:12;display:block;inset:0}
+.liftedFloor{position:absolute;pointer-events:none;will-change:transform;filter:drop-shadow(0 9px 7px #31483e30)}
+#app.inFlight>:not(#view,#estate){opacity:0}
+#app.inFlight #view{filter:drop-shadow(0 8px 6px #354b4a26)}
+@keyframes revealControls{from{opacity:0}to{opacity:1}}
+#app.arrived>:not(#view,#estate,#housePair){animation:revealControls .32s ease-out}
+@media(max-width:520px){#estateFull{display:none}#estate.expanded #estateDownload{display:none}}
+@media(max-width:379px){#estate:not(.expanded) #estateHelp{display:none}}
+/* Desktop controls */
+#app .actions #graphics{color:white}
+#app.singleFloor #graphics{color:#193633;background:white}
+#empty[aria-pressed=true],#lighting[aria-pressed=true],#toggleRoom[aria-pressed=true]{background:var(--gold);color:#132623}
+#roomBar #toggleRoom svg{display:block}
+.addRow,.itemStyle{display:flex;gap:9px;align-items:end;margin-bottom:9px}
+.addRow select{flex:1}.addRow button{padding:12px 16px;background:#1b3935;color:white;white-space:nowrap}
+.itemStyle{margin-top:10px}.itemStyle label:first-child{width:26%}.itemStyle label:nth-child(2){flex:1}.itemStyle #hangLabel{width:29%}
+dialog input[type=color]{height:42px;padding:4px}
+dialog input[type=checkbox]{accent-color:#225147;width:18px;height:18px}
+dialog input[type=range]{padding:0;accent-color:#235950}
+.planner select,.planner #mount{font-size:14px;padding:9px}
+#objects button.chosen{z-index:3;box-shadow:inset 0 0 0 2px #fdd576}
+#objects button{font-size:11px;text-shadow:0 1px 3px black}
+#objects button span{overflow:hidden;text-overflow:ellipsis}
+#objects button:hover{filter:brightness(1.08)}
+.chipRow{display:flex;gap:5px;padding:4px;background:#e5ebe6;border-radius:16px;margin:12px 0}
+.chipRow button{flex:1;padding:10px 6px}
+.chipRow .sel{background:#193633;color:white}
+.chipRow button:hover:not(.sel){background:#ffffffaa}
+.dialogGroup{background:#ebefeb;padding:13px;border-radius:17px;display:grid;gap:13px;margin:13px 0}
+.dialogGroup .flexLine,.flexLine{display:flex;align-items:center;justify-content:space-between;gap:9px}
+.flexLine output{margin-left:auto}
+.dialogGroup .grid{margin:0}
+.roomSwitch{padding:10px 12px;width:100%;margin-bottom:5px;display:flex;gap:13px;text-align:left;background:#e9eee9}
+.roomSwitch b{flex:1}.roomSwitch span{font-size:12px}
+.roomSwitch i{padding:3px;display:block;width:38px;border-radius:24px;background:#9fa7a5}
+.roomSwitch i:after{content:'';display:block;width:16px;height:16px;border-radius:100%;background:white;transition:transform .18s}
+.roomSwitch[aria-pressed=true]{background:#fff1cf}
+.roomSwitch[aria-pressed=true] i{background:#206354}
+.roomSwitch[aria-pressed=true] i:after{transform:translateX(16px)}
+#tools{top:46%}
+#tools .pole button{height:39px}
+#names button{font-size:12px}
+#tools .pole button:hover:after{z-index:5}
+@media(min-width:1050px){#mini{width:139px}}
+@media(max-width:1140px){#sliceOpts button{padding:9px}#sliceOpts svg{display:none}}
+@media(max-width:900px){#tools .pole button{height:34px}#help{display:none}}
+@media(max-width:760px) and (orientation:portrait){
+ #estateHelp{display:none}#estate.expanded #estateSettings{display:none}
+ #sliceOpts button{padding:8px 7px;font-size:11px}
+ .walk #tools{top:44%}
+ .walk #tools .pole button,.orbit #tools .pole button{width:34px;height:34px}
+ #tools #compass{display:none}
+ #app .walk #roomBar #toggleRoom svg,#app.walk #roomBar #toggleRoom svg{display:block}
+ .slice #tools .pole button{height:32px;width:34px}
+ .slice #tools button:hover:after{display:none}
+ #estateBack{right:108px}
+ #roomBar{top:114px}
+}
+@media(max-width:400px){#estateDownload{display:none}#estateBack svg{display:none}#app>.actions{gap:4px}.logo{font-size:18px}#sliceOpts button{padding:7px 5px}}
+@media(max-height:705px){.pole hr{display:none}#tools #compass{display:none}#tools .pole button{height:32px}}
+@media(max-width:700px){.itemStyle{margin-top:6px}.itemStyle input,.itemStyle select,.addRow select,.addRow button,#currentPiece{padding:7px;font-size:13px}.addRow{margin-bottom:4px}}
+
+#shellToggle[aria-pressed=true]{background:#ffffffe0;color:#14332f}
+@media(min-width:1121px){#sliceOpts button{padding:8px 12px}}
+@media(min-width:940px) and (min-height:700px){.slice #empty{display:none}}
+@media(max-width:939px),(max-height:699px){#sliceOpts #shellToggle{display:none}}
+dialog .dialogGroup input[type=range]{margin:0;width:100%;height:24px;border:0;box-shadow:none;background:linear-gradient(#92a69f,#92a69f) center/100% 4px no-repeat}
+dialog .dialogGroup input[type=range]::-webkit-slider-thumb{background:#1b4941;border:2px solid white;box-shadow:0 1px 4px #112f2b55}
+dialog .dialogGroup input[type=range]::-moz-range-thumb{background:#1b4941;border:2px solid white}
+#housePair{position:absolute;inset:0;display:grid;grid-template-rows:auto minmax(0,1fr) auto;gap:clamp(8px,2.4vh,30px);padding:clamp(92px,13vh,140px) 3.5vw clamp(20px,4vh,52px);color:#173834}
+.pair footer,.pair #travel{display:none}
+#houseTitle{text-align:center}
+#houseTitle h1{font-size:clamp(32px,3.7vw,63px);letter-spacing:-.055em;line-height:1.13;margin:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+#houseTitle p{margin:10px 0 0;font-size:clamp(14px,1.22vw,19px);font-weight:580;color:#516d66}
+#twoModels{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));grid-template-rows:minmax(0,1fr);gap:1vw;max-width:1780px;width:100%;margin:auto;height:100%;min-height:0}
+#twoModels button{display:grid;grid-template-rows:minmax(0,1fr) auto;justify-items:center;justify-content:stretch;align-items:stretch;min-height:0;touch-action:none;gap:1.2vh;min-width:0}
+#twoModels canvas{width:100%;height:100%;min-height:0;object-fit:fill;filter:drop-shadow(0 18px 17px #19393334);transition:scale .3s ease}
+#twoModels button:hover{background:transparent}
+#twoModels button span{display:grid;grid-template-columns:auto 36px;align-items:center;column-gap:26px;row-gap:2px;padding:13px 16px 13px 23px;background:white;border-radius:23px;box-shadow:0 8px 25px #19393314;text-align:left;transition:background .2s}
+#twoModels b{font-size:18px;letter-spacing:-.03em}
+#twoModels small{font-size:13px;font-weight:550;opacity:.77}
+#twoModels i{grid-column:2;grid-row:1/3;display:grid;place-items:center;background:#edf1ed;height:36px;border-radius:50%;color:#173834}
+@media(hover:hover){#twoModels button:hover canvas{scale:1.035}#twoModels button:hover span{background:#163832;color:white}#twoModels button:hover i{background:var(--gold)}}
+#pairControls{display:flex;gap:8px;align-items:center;justify-content:center;margin-top:1vh}
+#pairControls button,#bothLevels{font-size:13px;gap:7px;border-radius:24px;padding:11px 18px}
+#pairControls button{background:#173834;color:white}
+#pairControls button:hover{background:#28574f}
+#pairControls svg,#bothLevels svg{width:17px;height:17px}
+#bothLevels{position:absolute;top:147px;left:var(--gap)}
+.walk #bothLevels{top:auto;bottom:186px}
+@media(max-width:1120px){#bothLevels{padding:9px 12px;font-size:12px}}
+@media(orientation:portrait){
+ #housePair{padding:85px 3.5vw max(14px,env(safe-area-inset-bottom));gap:10px}
+ #twoModels{grid-template-columns:minmax(0,1fr);grid-template-rows:repeat(2,minmax(0,1fr));gap:12px}
+ #twoModels button:last-child{grid-row:1}
+ #twoModels button{gap:7px}
+ #twoModels button span{column-gap:18px;padding:9px 13px 9px 17px;border-radius:19px}
+ #twoModels b{font-size:15px}#twoModels small{font-size:12px}
+ #houseTitle p{margin-top:5px}
+}
+@media(max-width:760px) and (orientation:portrait){
+ #bothLevels,.walk #bothLevels{top:73px;left:13px;bottom:auto;padding:9px 11px;font-size:11px}
+ #bothLevels svg{display:none}
+ .walk #bothLevels{top:71px}
+ #travel:has(#slice:not([hidden])){left:51%}
+ #travel #slice{padding:0 10px;font-size:12px}
+ #travel #walk{font-size:12px;padding:0 12px}
+}
+@media(max-height:720px) and (orientation:portrait){#housePair{padding-top:66px;gap:5px}#houseTitle h1{font-size:25px}#twoModels small{display:none}#twoModels i{height:25px;width:25px}#twoModels button span{grid-template-columns:auto 25px;padding:6px 11px 6px 15px;column-gap:12px}#pairControls button{padding:8px 13px}}
+@media(max-height:600px) and (orientation:landscape){#housePair{padding:12px 4vw;gap:5px}#houseTitle h1{font-size:21px}#houseTitle p,#twoModels small{display:none}#twoModels button span{padding:6px 12px;grid-template-columns:auto 22px;column-gap:9px}#twoModels i{height:22px;width:22px}#twoModels b{font-size:14px}#pairControls button{padding:7px 14px}#bothLevels,.walk #bothLevels{top:auto;bottom:134px;padding:7px 9px}}
+#app.inFlight.pair #housePair{opacity:1}
+#twoModels button{grid-template-columns:minmax(0,1fr)}
+#twoModels canvas{min-width:0}
+#names #stairTag{background:#ffe1a2;color:#283c34;font-size:11px;font-weight:780;border-color:#fff8}
+#names #stairTag:hover{background:#ffcd62}
+#bothLevels{z-index:1}
+@media(max-width:610px){#names #stairTag{font-size:10px;padding:4px 6px}.lot{gap:5px}.lot b{font-size:10px}}
+/* Keep the room visible at its actual exposure while adjusting the lamps. */
+#roomBar #toggleRoom{min-width:70px;gap:6px;padding:10px 13px}
+#toggleRoom[aria-checked=true] svg{fill:#fff0a2}
+#toggleRoom[aria-checked=false]{background:#151e27bd;color:#f2f5fc;box-shadow:inset 0 0 0 1px #ffffff48}
+#roomBar #toggleRoom span{font-variant-numeric:tabular-nums}
+#overlay.liveLights{background:transparent;backdrop-filter:none;-webkit-backdrop-filter:none;place-items:center end;padding:max(16px,2.2vw)}
+.liveLights dialog{width:333px;max-height:94dvh;padding:21px;background:#f5f8f6;box-shadow:0 9px 50px #07151e48;border:1px solid #fff}
+.liveLights dialog h2{font-size:21px;margin-bottom:4px}
+.liveLights .lampTime{min-height:27px}
+#seeNight{font-size:12px;gap:5px;padding:6px 8px;color:#fff;background:#304157}
+#seeNight svg{height:14px;width:14px}
+.liveLights .roomSwitch{padding:9px 11px;gap:9px;font-size:13px}
+.liveLights .roomSwitch svg{width:16px;height:16px}
+.liveLights .chipRow{margin:10px 0}
+.liveLights .chipRow button{font-size:12px}
+.liveLights .dialogGroup{padding:12px;gap:8px;margin:10px 0}
+.liveLights .main{margin:11px 0 0;padding:11px}
+.liveLights dialog small{font-size:12px}
+.liveLights dialog .dialogGroup #temp{background:linear-gradient(90deg,#f69e41,#fff0c8,#a3ccff) center/100% 6px no-repeat}
+@media(max-width:760px){
+ #roomBar #toggleRoom{min-width:50px;padding:9px 7px;gap:3px}
+ #overlay.liveLights{place-items:end center;padding:8px}
+ .liveLights dialog{width:100%;max-width:478px;max-height:49dvh;padding:13px 15px;border-radius:20px}
+ .liveLights dialog h2{font-size:18px;margin-bottom:0}
+ .liveLights #circuits{display:grid;grid-template-columns:1fr 1fr;gap:5px}
+ .liveLights .roomSwitch{gap:4px;padding:8px;margin:0;font-size:12px}
+ .liveLights .roomSwitch i{width:32px}
+ .liveLights .roomSwitch i:after{width:13px;height:13px}
+ .liveLights .roomSwitch[aria-pressed=true] i:after{transform:translateX(13px)}
+ .liveLights .roomSwitch span,.liveLights .roomSwitch svg{display:none}
+ .liveLights .chipRow{margin:7px 0}
+ .liveLights .chipRow button{padding:7px 4px}
+ .liveLights .dialogGroup{grid-template-columns:1fr 1fr;gap:18px;padding:9px 10px;margin:7px 0}
+ .liveLights .dialogGroup .flexLine{font-size:11px;flex-wrap:wrap;gap:2px}
+}
+@media(max-width:420px){#app.walk #roomBar #toggleRoom{padding:9px 6px;min-width:46px}#app.walk #roomBar button{padding-left:5px;padding-right:5px}}
+@media(max-width:374px){#roomBar:has(#photo:not([hidden])) #roomSize{display:none}#app.walk #roomBar #roomSize{font-size:9px}}
+@media(max-height:520px) and (orientation:landscape){#overlay.liveLights{place-items:center end}.liveLights dialog{width:295px;max-height:94dvh}}
+#storage{position:absolute;left:50%;translate:-50% 0;bottom:214px;gap:8px;padding:11px 17px;border-radius:25px;background:#13231fed;border:1px solid #ffffff5e;box-shadow:0 3px 14px #1112}
+#storage:hover{background:#283e38}
+#storage.opened svg{color:var(--gold)}
+#storage svg{width:18px;height:18px}
+.tool #storage{display:none}
+#liveAngles{font-variant-numeric:tabular-nums;color:#34574b;font-weight:700}
+#displayCal .grid{margin:10px 0}
+#displayCal .grid input{padding:8px}
+#angleControls{grid-template-columns:1fr}
+#viewMode button{padding:9px 4px}
+#viewMode{grid-template-columns:1fr 1fr 1.3fr}
+#content:has(#liveAngles) .dialogGroup{grid-template-columns:1fr}
+.storageItem b{font-size:13px;background:#fff;padding:6px 11px;border-radius:20px;color:#1c483c}
+.storageItem small{font-size:12px;font-weight:500}
+@media(max-width:760px) and (orientation:portrait){
+ #storage{bottom:max(172px,calc(env(safe-area-inset-bottom) + 158px));padding:10px 14px;gap:6px;font-size:13px}
+ .walk #tools{top:47%}
+ .walk #tools .pole button{height:35px}
+ .walk #tools #compass{display:none}
+ .liveLights #viewMode button{padding:7px 3px}
+ .liveLights #content:has(#liveAngles) .dialogGroup{padding:8px 11px}
+}
+@media(max-width:365px) and (orientation:portrait){#storage{left:55%;padding:10px;font-size:12px}.walk #joy{width:78px;height:78px;left:14px}}
+@media(max-height:700px){#storage{bottom:157px}.walk #tools{top:44%}.walk #tools .pole button{height:31px}}
+@media(max-height:540px) and (orientation:landscape){
+ #storage{bottom:110px;left:26%;font-size:12px;gap:6px;padding:8px 12px}
+ .walk #tools{top:48%}.walk #tools .pole button{height:28px}
+}
+
+/* Sales tools share the model viewer's palette, with a light surface for data. */
+#app #quickStop{display:none}
+#app.walk #quickStop{display:flex}
+#roomBar #level span{max-width:clamp(64px,15vw,187px);overflow:hidden;white-space:nowrap;text-overflow:ellipsis}
+#title,#place{overflow:hidden;text-overflow:ellipsis;white-space:nowrap;min-width:0}
+#choose{max-width:100%}
+#guideBrand,#guideName,#guideNote,#guideMeta{overflow-wrap:anywhere}
+#guideBrand{max-width:65%;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.desk .messageBox textarea{max-height:none;resize:vertical;min-height:180px;line-height:1.55}
+.desk .messageBox .dbActions{margin:12px 0}
+.desk .visitSummary{margin:16px 0 10px;align-items:center}
+.desk .visitSummary small{flex:1}
+.desk .visitSummary .act[aria-pressed=true]{background:#143c34;color:white}
+.desk #appointmentAlert{color:#9c4c25;margin-top:-7px}
+.desk .visitRow small.due{color:#9b481e}
+.desk .guideCaption{min-width:0}
+.desk .profileHead .act{min-width:max-content}
+.desk .dbCover>button img{height:100%}
+
+.singleFloor #quickGuide{color:#153932;background:#fff}

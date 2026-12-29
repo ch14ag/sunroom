@@ -1,0 +1,122 @@
+#estate #motionBadge{position:absolute;bottom:max(24px,env(safe-area-inset-bottom));left:var(--gap);background:#ffffffdc;font-size:12px;letter-spacing:.01em;padding:10px 15px;border:1px solid #16373119;color:#1b433c;border-radius:24px;box-shadow:0 4px 12px #19383210}#estate.expanded #motionBadge{display:none}@media(max-width:720px){#estate #motionBadge{bottom:15px;padding:9px 11px;font-size:11px}#estate #hint{display:none}}
+
+#legend #dayCompare,.photoNav button{border-radius:24px;padding:7px 12px;font-size:12px;font-weight:750;background:#ffcf65;color:#18352e}
+.photoNav,.sunStudy{display:flex;gap:12px;justify-content:space-between;align-items:center}
+.sunStudy{align-items:stretch;flex-direction:column}
+#studyRows{overflow-x:auto;padding:5px 0}
+.sunGrid{min-width:350px;display:grid;grid-template-columns:78px repeat(7,minmax(35px,1fr));gap:3px;align-items:center}
+.sunGrid strong,.sunGrid span{font-size:11px}
+#content .sunGrid button{display:block;font-size:11px;line-height:1.25;min-height:40px;border-radius:7px;color:#13312e;background:#e3eee9;padding:3px 0;text-align:center;font-variant-numeric:tabular-nums}
+#content .sunGrid button:hover,#content .sunGrid button:focus-visible{outline:2px solid #368b73;outline-offset:-2px}
+#close:has(+ #heading){flex-shrink:0}
+#legend{gap:7px}
+#legend button{white-space:nowrap}
+
+#app.walk.immersive > :not(#view,#tip,#aimDot,#overlay,#guideBar){opacity:0!important;pointer-events:none!important;transition:opacity .32s}
+#app.walk.immersive #tip{top:auto;bottom:6%;font-size:13px}
+#names .roomShot{display:grid;place-items:center;position:absolute;right:-26px;top:50%;transform:translateY(-50%);border-radius:50%;background:#ffcf68;width:27px;height:27px;color:#18352d;box-shadow:0px 2px 8px #0003}
+#names .roomShot svg{width:15px;height:15px;stroke-width:2}
+#names .roomShot:hover{background:white}
+
+
+
+#estate{background:radial-gradient(ellipse at 49% 43%,#fffefa 10%,#f6f5ed 58%,#e7ece4)}
+.singleFloor #choose #title{font:400 1.12em/1.1 Georgia,serif;letter-spacing:-.05em}
+.singleFloor .panel,.singleFloor #names button:not(:hover):not(.active){background:#163831ed;border-radius:12px}
+.singleFloor .panel{border-radius:18px}
+.singleFloor #sliceOpts,.singleFloor .pole{border-radius:15px}
+.singleFloor #sliceOpts button{border-radius:11px}
+#estate:before{content:"";position:absolute;inset:0;background:radial-gradient(#28473524 .85px,transparent 1px) 0 0/22px 22px;mask-image:linear-gradient(145deg,transparent 3%,#000 45%,transparent 97%);pointer-events:none}
+#estate h1,#houseTitle h1{font-family:Georgia,serif;font-weight:400;letter-spacing:-.055em;color:#183b32}
+#estate h1 em{color:#346350}
+#estateCopy small{display:flex;align-items:center;gap:10px;font-size:10px;font-weight:800;letter-spacing:.2em;text-transform:uppercase;color:#46665a;margin-bottom:11px}
+#estateCopy small:before{content:"";width:23px;height:2px;background:#d69625}
+#estate header button.circle{background:transparent;box-shadow:none;border-color:transparent}
+#estate header button.circle:hover{background:white;border-color:#203f371a}
+#estate .actions{gap:3px}
+#estate header #library{margin-left:9px;background:#163e34;box-shadow:0 4px 12px #18383419}
+#estate header #library:hover{background:#315c4b}
+#estate .lot{border-radius:11px;box-shadow:0 1px 3px #183d3024,0 5px 17px #183d301a;letter-spacing:-.018em}
+#estate .lot b{border-radius:6px;background:#e9efe8;color:#345649;font-weight:700}
+#estate .lot:is(:hover,.hot,:focus-visible) b{background:#ffcf68;color:#233b32}
+#estate #motionBadge,#estateTools{border-radius:14px;background:#fffffff2;box-shadow:0 3px 14px #1838340d;border:1px solid #18383424}
+#estate #motionBadge{height:46px;bottom:max(22px,env(safe-area-inset-bottom));font-size:13px;transition:opacity .3s,background .2s}
+#estate #motionBadge:hover{background:#e5eee8}
+#estate #motionBadge svg{width:17px}
+#estate #hint{font-size:12px;bottom:36px;color:#455f55}
+#estate.clean>:is(header,#estateCopy,#lots,#estateTools,#hint){visibility:hidden;pointer-events:none}
+#estate.clean #motionBadge{opacity:0}
+#estate.clean #motionBadge:is(:hover,:focus-visible,.awake){opacity:1}
+@media(min-width:1100px) and (min-height:690px){
+#estateCopy{top:15vh}
+#estate h1{font-size:clamp(48px,4.5vw,86px)}
+#estate .lot{font-size:13px;height:36px}
+#estate .lot b{font-size:11px}
+}
+@media(orientation:portrait){
+#estateCopy small{justify-content:center}
+#estateCopy small:after{content:"";width:23px;height:2px;background:#d69625}
+#estate #estateTools{right:var(--gap);transform:none;bottom:max(22px,env(safe-area-inset-bottom))}
+#estate #estateCopy h1{font-size:min(10.5vw,54px)}
+#estate #hint{display:none}
+}
+@media(max-height:700px),(max-width:900px) and (orientation:landscape){#estateCopy small{display:none}#estate #motionBadge{height:38px;bottom:11px}#estate #hint{display:none}}
+@media(max-width:360px),(max-height:500px){#estate #motionBadge{padding:8px;font-size:11px}#estateTools button{width:33px}}
+
+
+
+
+#estate.night{background:radial-gradient(ellipse at 51% 46%,#25425a,#101e32 61%,#091322);color:#f6f4e9}
+#estate.night:before{background-image:radial-gradient(#deeaff40 .85px,transparent 1px)}
+#estate.night :is(h1,h1 em,#hint,#estateCopy small,#towerCopy small,p){color:#f6f4e9}
+#estate.night :is(#estateCopy,#towerCopy){text-shadow:none}
+#estate.night :is(h1 em,#twilight){color:#ffce79}
+#estate.night .logo path{stroke:#fcf6ec}
+#estate.night :is(.lot,#estateTools,#motionBadge,#deck button,#toEstate,header button:hover){background:#172d41;color:white;border:1px solid #ffffff30}
+#estate.night .lot b{background:#30455b;color:#ffdc9e}
+#estate.night :is(.lot:hover,.lot.hot,#library,#deck button:hover,#estateTools button:hover,#motionBadge:hover){background:#ffcd73;color:#172538}
+#estate.night #deck button span{color:#c4d5e5}
+#estate.night #deck button:is(:hover,.hot,:focus-visible) span{color:#273749}
+#estate.night #town{filter:drop-shadow(0 18px 22px #020914aa)}
+#estate.flying :is(#lots,#estateCopy,#hint){visibility:hidden}
+#estate.flying #flight{color:#d68200}
+#estate.flying #flight svg{fill:currentColor}
+#estate #estateTools button{height:38px;width:37px}
+@media(max-width:590px){#estate #estateHelp,#estate #estateDownload,#estate #estateFull{display:none}#estate #library{margin-left:1px}#estate .actions{gap:0}}
+@media(max-width:370px){#estate #library svg,#motionBadge span{display:none}#estate #library{padding:0 10px;font-size:12px}#estate .logo{font-size:16px}#estate .actions .circle{width:32px}}
+.desk .comparison thead th{background:#173e36;color:white}
+.desk .comparison thead small{display:block;color:#d9ebe3;font-size:12px}
+.desk .comparison thead th:first-child{background:#13352e}
+.desk .comparison thead img{border-radius:10px}
+.desk .comparison thead button{background:#e5f1e9;color:#173e36}
+.desk .comparison tbody tr:hover td{background:#f6f7ef}
+.desk .comparison td{font-variant-numeric:tabular-nums}
+.bar6{display:block;height:5px;border-radius:4px;background:linear-gradient(90deg,#36937c var(--w),#e3ece7 var(--w));margin-top:7px}
+tr:nth-child(2) .bar6{background:linear-gradient(90deg,#d19842 var(--w),#f4ecdf var(--w))}
+#diff6{border:1px solid #bccfc3;padding:8px 12px;border-radius:10px;font-size:13px}
+#diff6[aria-pressed=true]{background:#174839;color:white}
+.summary6{display:flex;align-items:center;justify-content:space-between;margin:0 0 12px;gap:9px}
+.summary6 strong{font-size:14px}
+.desk .compareScroll{max-height:51dvh}
+@media(max-width:600px){.summary6 strong{font-size:12px}.desk .comparison thead small{display:none}.desk .comparison thead th{font-size:12px}.desk .comparison thead strong{font-size:13px}}
+
+
+
+#estate.moving #lots{opacity:0!important;visibility:hidden!important;pointer-events:none;transition:none}
+#estate #lots{transition:none}
+
+
+
+.afterDark #app:is(.singleFloor,.inEstate),.afterDark #housePair{background:radial-gradient(ellipse at 51% 46%,#25425a,#101e32 61%,#091322)}
+.afterDark #app.singleFloor :is(.logo,.identity,#scaleBar,#houseTitle h1,#houseTitle p,#kind,#choose,.meta){color:#f4f7fa}
+.afterDark .singleFloor .logo path,.afterDark .singleFloor #guides path{stroke:#edf3fd}
+.afterDark .singleFloor #guides text{fill:#fff}
+.afterDark .singleFloor #guides{filter:drop-shadow(0 1px 1px #081424)}
+.afterDark .singleFloor .meta .sep{background:#ffffff4a}
+.afterDark #app.singleFloor :is(#estateBack,#graphics,#quickGuide,#help,#full,#share,#choose i,#pairControls button,#twoModels button span,.glass,#sliceOpts,.panel,#units){background:#142b40;color:#f1f6fc;border:1px solid #ffffff2e}
+.afterDark #app.singleFloor :is(#estateBack,#graphics,#help,#full,#share,#pairControls button):hover,.afterDark #app.singleFloor #twoModels button:hover span{background:#294965}
+.afterDark .singleFloor #twoModels button i{background:#ffd077;color:#152e40}
+.afterDark .singleFloor #barLine,.afterDark .singleFloor #barLine:before{border-color:white}
+.afterDark #app.singleFloor #names button:not(:hover){background:#10263ae6;color:white}
+.afterDark #app.singleFloor #share{background:#ffcf68;color:#142c36}
+.afterDark #app.singleFloor #view{filter:drop-shadow(0 18px 23px #0005)}

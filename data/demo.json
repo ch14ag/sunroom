@@ -1,0 +1,290 @@
+{
+  "offline": true,
+  "buyerDemo": {
+    "minutes": 940,
+    "date": "2026-12-13",
+    "lights": "auto",
+    "eye": 1.6,
+    "home": {
+      "name": "Neem Cottage",
+      "place": "Jaipur, India",
+      "sx": 0.83,
+      "sy": 1.04,
+      "sz": 1.08,
+      "apt": false,
+      "cottage": true,
+      "lat": 26.91,
+      "lon": 75.79,
+      "offset": 5.5,
+      "bearing": 205,
+      "photos": {
+        "0-0": "assets/photos/primary-0-0.jpg",
+        "0-1": "assets/photos/primary-0-1.jpg",
+        "0-2": "assets/photos/primary-0-2.jpg",
+        "0-3": "assets/photos/primary-0-3.jpg"
+      }
+    },
+    "listing": {
+      "info": {
+        "ref": "DEMO-NEEM",
+        "unit": "",
+        "kind": "Sale",
+        "ask": 8450000,
+        "status": "Available",
+        "maintenance": 1600,
+        "fees": 0,
+        "deposit": 0,
+        "carpet": 960,
+        "parking": 1,
+        "furnishing": "Furnished",
+        "available": "",
+        "features": "Fireplace, Vaulted ceiling, Covered porch",
+        "description": "A single-storey home with exposed timber beams, a fireplace in the dining room and terracotta floors.",
+        "agent": "",
+        "company": "Sunroom Estates",
+        "phone": "",
+        "email": ""
+      },
+      "rooms": {},
+      "stops": [
+        {
+          "l": 0,
+          "i": 0,
+          "title": "The living room in daylight",
+          "note": "Drag to look around. Notice the timber beams above the corner windows.",
+          "time": 940
+        },
+        {
+          "l": 0,
+          "i": 3,
+          "title": "Kitchen",
+          "note": "Look toward the counter to see the space between the worktops and the island.",
+          "time": 710
+        },
+        {
+          "l": 0,
+          "i": 6,
+          "title": "Porch",
+          "note": "Look back at the front of the cottage from the covered porch.",
+          "time": 1020
+        },
+        {
+          "l": 0,
+          "i": 1,
+          "title": "Fireplace at dusk",
+          "note": "The chimney on the roof lines up with the dining room fireplace.",
+          "time": 1170
+        },
+        {
+          "l": 0,
+          "i": 2,
+          "title": "Bedroom 1",
+          "note": "Exit the tour here and tap Cupboards to try the wardrobe doors.",
+          "time": 1220
+        },
+        {
+          "l": 0,
+          "i": 0,
+          "title": "The living room at night",
+          "note": "Compare the same corner after sunset. Press L to try the room lights.",
+          "time": 1270
+        }
+      ],
+      "plans": {
+        "0": {
+          "src": "assets/floor-plan.png",
+          "scale": {
+            "a": {
+              "x": 0.17255804022051405,
+              "y": 0.06829268292682927
+            },
+            "b": {
+              "x": 0.7928507648109325,
+              "y": 0.06829268292682927
+            },
+            "length": 11.62
+          }
+        }
+      },
+      "level": 0,
+      "demo": true
+    },
+    "alternatives": [
+      {
+        "home": {
+          "name": "Aria Heights",
+          "place": "New Delhi, India",
+          "sx": 0.89,
+          "sy": 0.96,
+          "sz": 0.92,
+          "apt": true,
+          "lat": 28.55,
+          "lon": 77.24,
+          "offset": 5.5,
+          "bearing": 165,
+          "photos": {}
+        },
+        "info": {
+          "ref": "DEMO-501",
+          "unit": "",
+          "kind": "Rent",
+          "ask": 43500,
+          "status": "Available",
+          "maintenance": 4200,
+          "fees": 0,
+          "deposit": 80000,
+          "carpet": 950,
+          "parking": 1,
+          "furnishing": "Furnished",
+          "available": "",
+          "features": "Balcony, Full-height glazing, Open living area",
+          "description": "Compare the daylight in the living room and the two bedrooms, then step onto the balcony.",
+          "agent": "",
+          "company": "Sunroom Estates",
+          "phone": "",
+          "email": ""
+        },
+        "rooms": {},
+        "stops": [
+          {
+            "l": 4,
+            "i": 0,
+            "title": "Living room",
+            "note": "Start on the fifth floor and look out through the front glazing.",
+            "time": 530
+          },
+          {
+            "l": 4,
+            "i": 1,
+            "title": "Kitchen",
+            "note": "Check the kitchen layout and distances between work surfaces.",
+            "time": 690
+          },
+          {
+            "l": 4,
+            "i": 3,
+            "title": "Bedroom 2",
+            "note": "Look at the storage and window positions in the second bedroom.",
+            "time": 910
+          },
+          {
+            "l": 4,
+            "i": 6,
+            "title": "Balcony",
+            "note": "Use the timeline after the tour to compare light at other times of day.",
+            "time": 1020
+          },
+          {
+            "l": 4,
+            "i": 2,
+            "title": "Bedroom 1",
+            "note": "The evening view shows how the room feels with artificial light.",
+            "time": 1230
+          }
+        ],
+        "plans": {},
+        "level": 4,
+        "demo": true
+      },
+      {
+        "home": {
+          "name": "Palm Residence",
+          "place": "Gurugram, India",
+          "sx": 1,
+          "sy": 1,
+          "sz": 1,
+          "apt": false,
+          "lat": 28.46,
+          "lon": 77.05,
+          "offset": 5.5,
+          "bearing": 180,
+          "photos": {
+            "0-0": "assets/photos/alternate-0-0.jpg",
+            "0-1": "assets/photos/alternate-0-1.jpg",
+            "0-2": "assets/photos/alternate-0-2.jpg",
+            "0-3": "assets/photos/alternate-0-3.jpg"
+          }
+        },
+        "info": {
+          "ref": "DEMO-PAL",
+          "unit": "",
+          "kind": "Sale",
+          "ask": 24500000,
+          "status": "Available",
+          "maintenance": 6200,
+          "fees": 0,
+          "deposit": 0,
+          "carpet": 2210,
+          "parking": 2,
+          "furnishing": "Furnished",
+          "available": "",
+          "features": "Two storeys, Private balcony, Upstairs lounge",
+          "description": "Walk from the entrance hall to the first-floor lounge. Three bedrooms upstairs share a balcony level.",
+          "agent": "",
+          "company": "Sunroom Estates",
+          "phone": "",
+          "email": ""
+        },
+        "rooms": {},
+        "stops": [
+          {
+            "l": 0,
+            "i": 0,
+            "title": "Living room",
+            "note": "Begin on the ground floor. The bedrooms and lounge extend upstairs.",
+            "time": 875
+          },
+          {
+            "l": 0,
+            "i": 1,
+            "title": "Dining room",
+            "note": "Turn to see how the dining space connects to the entrance hall.",
+            "time": 935
+          },
+          {
+            "l": 0,
+            "i": 3,
+            "title": "Kitchen",
+            "note": "Check the circulation space around the kitchen island.",
+            "time": 960
+          },
+          {
+            "l": 0,
+            "i": 4,
+            "title": "The staircase",
+            "note": "You can walk up these stairs after leaving the guided tour.",
+            "time": 970
+          },
+          {
+            "l": 1,
+            "i": 0,
+            "title": "Lounge",
+            "note": "This upstairs lounge separates the sleeping area from the main living space.",
+            "time": 1000
+          },
+          {
+            "l": 1,
+            "i": 6,
+            "title": "Balcony",
+            "note": "Compare the view with the ground-floor porch.",
+            "time": 1020
+          },
+          {
+            "l": 1,
+            "i": 2,
+            "title": "Bedroom 3",
+            "note": "The evening visit ends in an upstairs bedroom.",
+            "time": 1260
+          }
+        ],
+        "plans": {},
+        "level": 0,
+        "demo": true
+      }
+    ],
+    "level": 0,
+    "overrides": {},
+    "offline": true,
+    "editable": false
+  }
+}
