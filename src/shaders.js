@@ -40,7 +40,11 @@ void main(){
  float depth=dot(d,forward);
  vec2 at=vec2(dot(d,right),dot(d,up));
  if(cut==-2)at+=fan.xy*float(gid-14);
- gl_Position=vec4(at*2.*focal/viewport,depth*1.00024-.102,depth);
+ // Estate cameras orbit at 174 units. Map 64..320 to the depth buffer
+ // so thin panes and lane markings stay distinct throughout the orbit.
+ // Preserve the near plane used for walking up to furniture indoors.
+ float clipZ = cut < 0 ? 1.5*depth - 160. : depth*1.00024-.102;
+ gl_Position=vec4(at*2.*focal/viewport,clipZ,depth);
  if((cut==-4&&(int(fan.x)==11?gid<11:gid!=int(fan.x)))||(cut==-2&&gid<11)||(cut==-3&&gid>=11)||(cut>=21&&gid!=cut)||(cut<21&&gid>=21&&gid<=27))gl_Position=vec4(2,2,2,1);
 }`,
     Pl = `
@@ -137,7 +141,7 @@ float surface(vec2 uv){
  else if(mat==15)tex=.86+.16*fbm(uv*4.)+.09*noise(uv*84.);
  else if(mat==16)tex=.93+.12*noise(uv*70.)-.17*seam(uv.x*1.9,.01);
  else if(mat==17)tex=.84+.18*fbm(uv*96.);
- else tex=.98+.04*noise(uv*48.);
+ else tex=cut<0 ? 1. : .98+.04*noise(uv*48.);
  return tex;
 }
 // Shadow maps are baked for the complete property. Each downlight has
@@ -224,7 +228,12 @@ void main(){
    float vein=abs(noise(uv*2.+fbm(uv*3.))-.51);
    tex*=1.-.12*exp(-vein*62.)+.035*noise(uv*68.);
  }
- if(mat==0)tex*=.97+.06*noise(uv*27.);
+ if(mat==0)tex*=cut<0 ? .988+.024*noise(uv*1.6) : .97+.06*noise(uv*27.);
+ if(mat==32){
+   float ridge=world.z/(.18*dimensions6[2].z);
+   float detail=1.-smoothstep(.20,.52,fwidth(ridge));
+   tex=.935+.035*noise(uv*2.)+.066*detail*cos(6.2831853*ridge);
+ }
  float gloss=mat==14?1.35:mat==13?.88:mat==8?.41:mat==7?.32:mat==1?.24:.024;
  bool room=cut>0&&abs(p.x)<6.96&&p.z<4.46&&p.z> -4.46&&p.y>=-.04&&p.y<3.13;
  float windowLight=smoothstep(1.3,4.6,abs(p.z))*.29+smoothstep(4.5,7.,abs(p.x))*.12;
@@ -312,7 +321,7 @@ void main(){
  }
  if(cut<0){
   if(mat==18)rgb=mix(rgb,vec3(.39,.57,.66),.44);
-  if(mat==10)rgb=mix(rgb,mix(vec3(.09,.24,.32),vec3(.6,.77,.83),fract(p.y*.32)),.72);
+  if(mat==10)rgb=mix(rgb,mix(vec3(.09,.24,.32),vec3(.6,.77,.83),smoothstep(.05,2.9,mod(world.y-.36,3.4*dimensions6[gid>=11?1:clamp(gid-1,0,3)].y))),.72);
   if(mat==11)rgb=mix(rgb,vec3(.14,.71,.77),.42);
   if(gid==int(fan.z)&&gid>0)rgb=mix(rgb,vec3(1.,.81,.4),.23);
  }

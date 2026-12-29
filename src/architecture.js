@@ -665,7 +665,9 @@
           l = [7.72 * b, fe, 6.58],
           n = [0, fe + 2.45, 6.58],
           w = [0, fe + 2.45, -5.45];
-        c(L, l, n, w, 12344888, 2);
+        // Use filtered roof detail for distant views instead of subpixel geometry.
+        c(L, l, n, w, 12344888, o ? 32 : 2);
+        if (o) continue;
         for (let h = 0; h < 68; h++)
           F(
             [0, fe + 2.46, h * 0.18 - 5.45],

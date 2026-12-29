@@ -360,7 +360,7 @@
         } = ce,
         [w, h] = Uo(Me, fe, me, !0);
       if(me && a.classList.contains("flying")){
-        const ratio=Math.min(1,Math.sqrt(680000/(w*h)));
+        const ratio=Math.min(1,Math.sqrt(1650000/(w*h)));
         w=Math.max(1,Math.round(w*ratio));h=Math.max(1,Math.round(h*ratio));
       }
       if (
@@ -580,7 +580,7 @@
         start??=now;
         let time=Math.min(1,(now-start)/(motionMode==="quick"?1500:3900)),u=1-Math.pow(1-time,3);
         ke=.51-1.18*(1-u);q=base+(.99-base)*(1-u);
-        N=1+.39*(1-u)-.10*Math.sin(Math.PI*u);
+        N=1+.11*(1-u)-.065*Math.sin(Math.PI*u);
         E(time<1);
         if(time<1)flight6=requestAnimationFrame(frame);else stop6()
       }
