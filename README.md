@@ -4,7 +4,7 @@ Explore four residential buildings in a browser, from an estate overview to a fi
 
 ![Sunroom estate with lit windows, headlights and street lamps](media/estate.jpg)
 
-[Live demo](https://ch14ag.github.io/sunroom//) · [30-second video](media/showcase.mp4)
+[Live demo](https://ch14ag.github.io/sunroom/) · [30-second video](media/showcase.mp4)
 
 ## Run locally
 
